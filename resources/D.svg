@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 发光滤镜定义 -->
+    <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- D 字母主体 -->
+    <path d="M40 30
+             L40 98
+             L70 98
+             C85 98 95 85 95 64
+             C95 43 85 30 70 30
+             L40 30
+             Z"
+        stroke="currentColor"
+        stroke-width="8"
+        fill="none"
+        filter="url(#glow)"
+        style="color: var(--vscode-editor-foreground)"/>
+
+    <!-- D 字母内部填充 -->
+    <path d="M40 30
+             L40 98
+             L70 98
+             C85 98 95 85 95 64
+             C95 43 85 30 70 30
+             L40 30
+             Z"
+        stroke="none"
+        fill="currentColor"
+        style="color: var(--vscode-editor-foreground)"
+        opacity="0.1"/>
+</svg> 

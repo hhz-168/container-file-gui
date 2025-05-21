@@ -1,0 +1,120 @@
+{
+  "name": "container-file-gui",
+  "displayName": "Docker Container File Transfer",
+  "description": "A GUI-based Docker file transfer extension for VS Code with container file explorer, making container file management easy and intuitive",
+  "version": "0.4.0",
+  "publisher": "houzin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/houzin/container-file-gui"
+  },
+  "bugs": {
+    "url": "https://github.com/houzin/container-file-gui/issues"
+  },
+  "homepage": "https://github.com/houzin/container-file-gui#readme",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "resources/p.png",
+  "galleryBanner": {
+    "color": "#2D2D2D",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "container-file-gui.openExplorer",
+        "title": "Open Docker Container File Explorer",
+        "category": "Container File Transfer "
+      },
+      {
+        "command": "container-file-gui.sendToContainer",
+        "title": "Send to Docker Container",
+        "category": "Container File Transfer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "container-file-gui.sendToContainer",
+          "group": "2_workspace"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "container-file-explorer",
+          "title": "Container File Explorer",
+          "icon": "resources/D.svg"
+        }
+      ]
+    },
+    "views": {
+      "container-file-explorer": [
+        {
+          "type": "webview",
+          "id": "container-file-gui-ExplorerView",
+          "name": "Container File Explorer",
+          "retainContextWhenHidden": true
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./ && npm run copy-resources",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "copy-resources": "node scripts/copy-resources.js",
+    "package": "npm run compile && npx vsce package",
+    "clean": "rimraf out"
+  },
+  "devDependencies": {
+    "@types/node": "^16.11.7",
+    "@types/ssh2": "^1.15.5",
+    "@types/vscode": "^1.60.0",
+    "@typescript-eslint/eslint-plugin": "^5.30.0",
+    "@typescript-eslint/parser": "^5.30.0",
+    "eslint": "^8.13.0",
+    "typescript": "^4.7.2"
+  },
+  "dependencies": {
+    "@types/node-ssh": "^7.0.6",
+    "@types/ssh2-sftp-client": "^9.0.4",
+    "asn1": "^0.2.6",
+    "bcrypt-pbkdf": "^1.0.2",
+    "is-stream": "^2.0.0",
+    "make-dir": "^3.1.0",
+    "node-ssh": "^13.2.1",
+    "sb-promise-queue": "^2.1.0",
+    "sb-scandir": "^3.1.0",
+    "shell-escape": "^0.2.0",
+    "ssh2": "^1.11.0",
+    "ssh2-sftp-client": "^12.0.0"
+  },
+  "keywords": [
+    "docker",
+    "container",
+    "file transfer",
+    "remote",
+    "file explorer",
+    "container file system",
+    "docker container"
+  ],
+  "author": {
+    "name": "HOUZIN",
+    "url": "https://github.com/houzin"
+  },
+  "license": "MIT",
+  "private": false
+}
