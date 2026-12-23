@@ -1,3 +1,9 @@
+﻿> **Notice / 公告**：This extension has been merged into **[VS Code SFTP / SCP & Docker GUI](https://github.com/hhz-168/vscode-scp-gui)** (houzin.vscode-scp-gui v1.0+), which supports Local, SSH (SFTP/SCP), and Docker containers in a single dual-pane UI. This repository is archived.
+
+> 本專案已整合進 **[vscode-scp-gui](https://github.com/hhz-168/vscode-scp-gui)**（houzin.vscode-scp-gui 1.0+），支援本機、SSH（SFTP/SCP）與 Docker 容器三合一雙窗格傳檔，此倉庫已停止維護並歸檔。
+
+---
+
 # Docker Container File Transfer
 
 [![Version](https://img.shields.io/visual-studio-marketplace/v/houzin.container-file-gui)](https://marketplace.visualstudio.com/items?itemName=houzin.container-file-gui)
